@@ -1,0 +1,93 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("STAFF") // ADMIN, MANAGER, STAFF
+  department String  @default("")
+  joinDate  DateTime @default(now())
+  createdAt DateTime @default(now())
+
+  leaveRequests  LeaveRequest[]
+  salaryHistory  SalaryHistory[]
+  contracts      Contract[]
+  mailLogs       MailLog[]
+}
+
+model SalaryHistory {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  user       User     @relation(fields: [userId], references: [id])
+  year       Int
+  month      Int
+  baseSalary Int
+  bonus      Int      @default(0)
+  deductions Int      @default(0)
+  netSalary  Int
+  createdAt  DateTime @default(now())
+}
+
+model MailLog {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id])
+  subject   String
+  status    String   // SENT, FAILED
+  sentAt    DateTime @default(now())
+}
+
+model LeaveRequest {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id])
+  type      String   // ANNUAL, HALF, SICK
+  startDate DateTime
+  endDate   DateTime
+  days      Float
+  reason    String   @default("")
+  status    String   @default("PENDING") // PENDING, APPROVED, REJECTED
+  approvedBy String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model LeaveBalance {
+  id          Int   @id @default(autoincrement())
+  userId      Int   @unique
+  year        Int
+  totalDays   Float @default(15)
+  usedDays    Float @default(0)
+  remainDays  Float @default(15)
+}
+
+model Contract {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  user        User     @relation(fields: [userId], references: [id])
+  title       String
+  annualSalary Int     @default(0)
+  startDate   DateTime
+  endDate     DateTime
+  fileUrl     String   @default("")
+  memo        String   @default("")
+  notified30  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+
+model AnnualSalary {
+  id          Int  @id @default(autoincrement())
+  userId      Int
+  year        Int
+  amount      Int
+  note        String @default("")
+  createdAt   DateTime @default(now())
+}

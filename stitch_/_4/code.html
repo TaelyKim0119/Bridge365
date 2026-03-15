@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f490b1",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#211116",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>PinkLog - Fashion &amp; Sharing</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/20 px-10 py-4 bg-white/80 backdrop-blur-md sticky top-0 z-50 dark:bg-background-dark/80">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-primary">
+<span class="material-symbols-outlined text-3xl">auto_stories</span>
+<h2 class="text-slate-900 dark:text-white text-xl font-bold leading-tight tracking-tight">PinkLog</h2>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-slate-700 dark:text-slate-300 text-sm font-semibold hover:text-primary transition-colors" href="#">Community Styles</a>
+<a class="text-slate-700 dark:text-slate-300 text-sm font-semibold hover:text-primary transition-colors" href="#">Shop Essentials</a>
+<a class="text-slate-700 dark:text-slate-300 text-sm font-semibold hover:text-primary transition-colors" href="#">Exchange Hub</a>
+<a class="text-slate-700 dark:text-slate-300 text-sm font-semibold hover:text-primary transition-colors" href="#">Local Meetups</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<div class="hidden lg:flex w-full max-w-xs items-center rounded-xl bg-primary/10 px-4 py-2 border border-primary/20">
+<span class="material-symbols-outlined text-primary text-xl">search</span>
+<input class="w-full border-none bg-transparent focus:ring-0 text-sm placeholder:text-primary/60" placeholder="Search styles or items..." type="text"/>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center justify-center rounded-xl size-10 bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined">auto_stories</span>
+</button>
+<button class="flex items-center justify-center rounded-xl size-10 bg-primary text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+</div>
+</header>
+<main class="mx-auto max-w-7xl w-full px-6 py-8 flex flex-col gap-10">
+<!-- Hero Section -->
+<section class="flex flex-col lg:flex-row gap-8 items-center bg-white dark:bg-slate-900 p-8 rounded-xl shadow-sm border border-primary/10">
+<div class="flex flex-col gap-6 flex-1">
+<span class="bg-primary/20 text-primary font-bold px-3 py-1 rounded-full text-xs uppercase tracking-wider w-fit">Survivor Community</span>
+<h1 class="text-slate-900 dark:text-white text-5xl font-black leading-tight tracking-tight">Fashion is your <span class="text-primary">Strength</span></h1>
+<p class="text-slate-600 dark:text-slate-400 text-lg max-w-xl">
+                            A warm, safe space for breast cancer survivors to rediscover their style, share advice, and support each other through the journey of healing.
+                        </p>
+<div class="flex gap-4">
+<button class="bg-primary text-white font-bold px-8 py-3 rounded-xl hover:scale-105 transition-transform">Share Your Style</button>
+<button class="border-2 border-primary text-primary font-bold px-8 py-3 rounded-xl hover:bg-primary/5 transition-colors">Join Group</button>
+</div>
+</div>
+<div class="w-full lg:w-1/2 aspect-video rounded-xl bg-cover bg-center shadow-2xl" data-alt="Group of diverse women smiling together warmly" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBzfq1R1K_HbxwXkcq73vs_xOKn8Jv8pE5IJYBMLC98DFxk3p6a90yAUvtEQ5DuH5y5TFy0_wBCVAov3UPIHD6U_RMkGaThYdLqod2tkoJH78HamqvI8hA5LMLnY3UuIJaWpIP0t4wHmFuu2_IUOjKgAjtkTN1OKBeGipMShjC-nZt5jhb4lJGwPW_Jx3DI8AnWf9p3bu4LdnA2o_iqFlyh2Huwm5rzQ7uuS1vRv_6dj9eIeam7hwislADxlm-_d6R2xvuDt4jZMoU");'>
+</div>
+</section>
+<!-- Second-hand Exchange Banner -->
+<section class="w-full">
+<div class="flex flex-col md:flex-row items-center justify-between gap-6 rounded-xl border-2 border-dashed border-primary/30 bg-primary/5 p-8">
+<div class="flex gap-6 items-center">
+<div class="size-16 rounded-full bg-primary flex items-center justify-center text-white shrink-0">
+<span class="material-symbols-outlined text-4xl">repeat</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-slate-900 dark:text-white text-xl font-bold">Second-hand Fashion Exchange</h3>
+<p class="text-slate-600 dark:text-slate-400">
+                                    Gently used wigs, hats, and scarves looking for a new home. Give or receive with love.
+                                </p>
+</div>
+</div>
+<button class="flex min-w-[160px] cursor-pointer items-center justify-center rounded-xl h-12 px-6 bg-primary text-white font-bold shadow-lg shadow-primary/20 hover:bg-primary/90">
+                            Explore Exchange
+                        </button>
+</div>
+</section>
+<!-- Our Neighborhood Styles -->
+<section>
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-slate-900 dark:text-white text-2xl font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">groups</span>
+                            Our Neighborhood Styles
+                        </h2>
+<a class="text-primary font-bold hover:underline flex items-center gap-1" href="#">View Gallery <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="group cursor-pointer">
+<div class="w-full aspect-[3/4] rounded-xl overflow-hidden mb-3 relative shadow-md">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Woman in a colorful headscarf smiling" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBhbc58l-XCi4tiPnlZxzlcaxNWIY2wxdunxugSvBdsx76HX0CoWL2-x-5jyRUevChPNE_-iUMXVIFksClpIaWhwSMb2pQ_HxRFkAdEZHGi-xEjlFCiTM71Lrmr3V_pq2Mh0PXhJAutjmTsFl3Ak_DGIQBpcwY_j8pgqEhKrGv-_6b0jTK-avWAemNNY_avdBpX_rpRTZaTzgc-Z1USvoClhHzeiLfEXnWLjM-1O0IiASkvYex6G7jnVGNYE-GoQhCBayMaIDZ8-VE");'></div>
+<div class="absolute top-3 right-3 bg-white/90 dark:bg-slate-800/90 rounded-full px-3 py-1 text-xs font-bold text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">favorite</span> 124
+                                </div>
+</div>
+<p class="text-slate-900 dark:text-white font-bold group-hover:text-primary transition-colors">Vibrant Silk Wraps</p>
+<p class="text-slate-500 text-sm">Shared by Elena • 2h ago</p>
+</div>
+<div class="group cursor-pointer">
+<div class="w-full aspect-[3/4] rounded-xl overflow-hidden mb-3 relative shadow-md">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Woman in a stylish wide-brim hat" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA6itVIpeR8N_AfMq43zIf0ghD0DRIUnVG8RkQY5Qr_ctFk7xyyhB7SMlPY7N2022zMiuzdmk4zSHS-f1rA3TaX2SNj9jiZfLbbh0TqrYvLgUfvJVm7pT_UZYJsbMgHQ2WBKt-3lTp1s6VVexMITJk59Oir2vbqzNIXjEZcyydvTW9Q0U7Ye9qixW5WwyyWz7slNHlxcVI6T22E8B7aDG7bYO_jm7C2CciFjMl382Uv6phnz3rRsdZ1vYMZ5TAh3i8np2Kzn31eJG4");'></div>
+<div class="absolute top-3 right-3 bg-white/90 dark:bg-slate-800/90 rounded-full px-3 py-1 text-xs font-bold text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">favorite</span> 89
+                                </div>
+</div>
+<p class="text-slate-900 dark:text-white font-bold group-hover:text-primary transition-colors">Summer Garden Chic</p>
+<p class="text-slate-500 text-sm">Shared by Sarah • 5h ago</p>
+</div>
+<div class="group cursor-pointer">
+<div class="w-full aspect-[3/4] rounded-xl overflow-hidden mb-3 relative shadow-md">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Woman in a elegant knit beanie" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCMIPttONw6hYd0SJ9dRwVL2ebHFMb_69de3e_WghuyqtojPqH4KLqK-TH82Al40DWpAeasRPlQXu_ktUPg8M6HsNhg6jVuZXxC6QF2II4PQqdiBvT6jqZdnA8CrVkYtrAWwD8NlQjkIWSZMVbjUNn1v2FHLnbJd1ugzXmbWekc_7Ge23brSAejyE7NwRg4U49bqk3tXKZW2Q7P8Teq4q4_alKblcmgvSDU5Z5ryL9ccKHnEawCaOIKRfZmXgn0NLYGtekzyEXKFp8");'></div>
+<div class="absolute top-3 right-3 bg-white/90 dark:bg-slate-800/90 rounded-full px-3 py-1 text-xs font-bold text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">favorite</span> 210
+                                </div>
+</div>
+<p class="text-slate-900 dark:text-white font-bold group-hover:text-primary transition-colors">Soft Bamboo Knits</p>
+<p class="text-slate-500 text-sm">Shared by Maya • 1d ago</p>
+</div>
+<div class="group cursor-pointer">
+<div class="w-full aspect-[3/4] rounded-xl overflow-hidden mb-3 relative shadow-md">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Woman with short natural hair in a blazer" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBmTkmLFrcirqzB4ysUTZXExawWvsnAsnAh8RRoy_fVuwIriFwnMtTNU2hz_cttqB7A8Pmct3odXReBpzE3I2fSRjuC_4KcbYVjYQ-euvgc5BjP8jfXvT9FHU9FEOQLLsju_zCB6twqnMSdZXPy9nxTXmmjWr3RGfo8VRmnJugIy4ZctoJQQCW6fvHVLOBPm1Out2yp6UW-y7wh2TQS3CY6ruSR3QHMaCrdENQTjO-FuEEErvOXE2rvD0hzvRxqMQ3A6TTNzIE97Fs");'></div>
+<div class="absolute top-3 right-3 bg-white/90 dark:bg-slate-800/90 rounded-full px-3 py-1 text-xs font-bold text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">favorite</span> 156
+                                </div>
+</div>
+<p class="text-slate-900 dark:text-white font-bold group-hover:text-primary transition-colors">Power Blazer Look</p>
+<p class="text-slate-500 text-sm">Shared by Chloe • 2d ago</p>
+</div>
+</div>
+</section>
+<!-- Recommended Fashion Items -->
+<section class="bg-primary/5 -mx-6 px-6 py-12">
+<div class="max-w-7xl mx-auto">
+<h2 class="text-slate-900 dark:text-white text-2xl font-bold mb-8 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">shopping_bag</span>
+                            Curated Recommendations
+                        </h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-white dark:bg-slate-900 rounded-xl p-4 shadow-sm border border-primary/10 flex gap-4 items-center">
+<div class="size-24 rounded-lg bg-cover bg-center" data-alt="Natural looking medical grade wig" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuANdcS0I1r0LjVd6KnpfRMK6yXtjl08o_qKAyskEaRfvWewj7v_ES9Fq0n1tkrK5p1MWps318r407BUcKOHmd6_u_7Tl8ug5B5H3mQATznJqBuSeIGWOA3CZwqoPM114xIs0DJtHhSjLwqWuzJSgbrrOmtrSo-ztpByByp78o_F5NVulq6c_jyrUtb6jpLz73jDRdaISt-DngX2ULsqk977J42xqo05eMnHc9QelvdOrxYjEZjydyZDD2o2RjFJizPHUY82AOi3Bx8");'></div>
+<div class="flex-1">
+<h4 class="font-bold text-slate-900 dark:text-white">Premium Lace Wigs</h4>
+<p class="text-sm text-slate-500 mb-2">Breathable &amp; Natural</p>
+<p class="text-primary font-bold">$189.00</p>
+</div>
+<button class="material-symbols-outlined text-primary hover:scale-110 transition-transform">add_circle</button>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl p-4 shadow-sm border border-primary/10 flex gap-4 items-center">
+<div class="size-24 rounded-lg bg-cover bg-center" data-alt="Soft cotton chemo beanie" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBIQhVcrDIQdQ5HLZOmlBl1EoaynAwwNcZ_zloJ5lFStNcm3PneiLmv0rS3ECA3dmWx5bimm89b32tWU13DGeIERM19YoJtDw6JRR98QSoC7XhkFDf6X0TpVNSxTXu1vQOI7FpKdXJyxPxcfVtZOrngNS3PIT-MeybId1D9RO-etfFglY4gPhFF9CzQtvN92Fhp5Ayf065Eo9IHtAoqFef5tU4tZqWCPlYQgK5b59Ti12pC1O3H4UfQVu8sXAQIhufRqB3PMDJTfB8");'></div>
+<div class="flex-1">
+<h4 class="font-bold text-slate-900 dark:text-white">Bamboo Slouch Hat</h4>
+<p class="text-sm text-slate-500 mb-2">Ultra Soft Comfort</p>
+<p class="text-primary font-bold">$24.50</p>
+</div>
+<button class="material-symbols-outlined text-primary hover:scale-110 transition-transform">add_circle</button>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl p-4 shadow-sm border border-primary/10 flex gap-4 items-center">
+<div class="size-24 rounded-lg bg-cover bg-center" data-alt="Silk floral scarf" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCQHVUemxXgCw9uiJub6S6OgNe4za38-_1WXrhpTgqJnledpWbm2-S5Pl6yyF55YNtfpvawMYAV2QLEhzKpmd77HQ70u5sNVV2KKUy3t_DAgBiu_hdXdnkUlL8DrYKvL84Ze65NM4b6wdxNSAo-evWm5hfXQ2jvZ29b1YTH2SZf6A_IIFxW7PUz_L5Ntn8e09VGRnLFWndmPY-t1zzuneTTtm1X2ib6NcMUZi_5BME0_M8b7CNIDVIH4cXzoO_-YfUhlYTij6aVMWw");'></div>
+<div class="flex-1">
+<h4 class="font-bold text-slate-900 dark:text-white">Silk Floral Squares</h4>
+<p class="text-sm text-slate-500 mb-2">Versatile Styling</p>
+<p class="text-primary font-bold">$32.00</p>
+</div>
+<button class="material-symbols-outlined text-primary hover:scale-110 transition-transform">add_circle</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Upcoming Local Meetups -->
+<section class="pb-20">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h2 class="text-slate-900 dark:text-white text-2xl font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">event</span>
+                                Upcoming Local Meetups
+                            </h2>
+<p class="text-slate-500 mt-1">Connect with sisters in your area</p>
+</div>
+<button class="bg-primary/10 text-primary font-bold px-5 py-2 rounded-xl hover:bg-primary/20">Find Near Me</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex gap-6 bg-white dark:bg-slate-900 p-6 rounded-xl border border-primary/10 shadow-sm hover:border-primary/40 transition-colors">
+<div class="flex flex-col items-center justify-center bg-primary/10 text-primary rounded-xl px-4 py-2 h-fit">
+<span class="text-xl font-bold">15</span>
+<span class="text-xs font-bold uppercase tracking-widest">Oct</span>
+</div>
+<div class="flex flex-col gap-2 flex-1">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Style &amp; Tea Afternoon</h3>
+<p class="text-sm text-slate-600 dark:text-slate-400 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span> Rose Garden Cafe, Central Park
+                                </p>
+<div class="flex items-center gap-2 mt-2">
+<div class="flex -space-x-2">
+<div class="size-8 rounded-full border-2 border-white bg-slate-200 bg-cover" data-alt="Attendee avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAUlb8lvRapUwIE3bW7Eq-4tAdfxYSmOKTFJbUUF9UpzWMdFN_Ysjm81Mi0WGWhnQ2tAhbFv7IovH7m336OtlFm8ZYrjIrryR3wbYj3LseH2T4inNE-VJJ910WK_JeI5K5l4dcqZZQTFsfiu5drPH_pXVjeJ_zDCSk9QFx5yj2vg8vWh8AxK984r_L5dTFZDD5hCxtnRtQ8xtvGdWPvQ-ki6xRR-uGhJaV2CPYheje2EGNeTKMFrW4m3UMVXGtfvLsnyV5yR1krDeY");'></div>
+<div class="size-8 rounded-full border-2 border-white bg-slate-200 bg-cover" data-alt="Attendee avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuABXyRCvU876IurU3aET1D_z9W05aAzL8qvC1mGSVfTTGM8UWk5oh5oW9wGLIR83xepTBywLp0vCKULyOZRibBNc_d5mm-eeZCzexqIl9WAFz6KJBeTgfo1bKMG8ZPewruiKl483t_7ZZOQYd6wGousEPdUO5V8A4FkLxsHG-129BCejzmv5xt4czHN8BR3TcfR48IYLjkBIghIHGUqmj_NJkp7tryyP1FWsGzMd3EcZCifmGDY3ND1GcQiHlnLYIx1Y3U7UaNugkg");'></div>
+<div class="size-8 rounded-full border-2 border-white bg-slate-200 bg-cover" data-alt="Attendee avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuClxxMQ7hmAo5OqPdW-D1rKobdFG8tft0gQA1TOcFDmFlVcjS1jQD30Du2vUstRHoaz5XP-vZU7qN4LG9JThZI89yEt1Y5FcvxQOzyG-JTIbcgT9YlWIvwru0eUuzYzzeZ6HM2rvG0x9RLUGENalUz1CVcVtRfa2sWup_5XmD_B65do8Aab-EjKNkXKf2MxFQUl35Y40_TwC3lbV-uX8UHMOSNM6iDUzOommc9SgF76SzVTAH0TO2mVZxe7dC_AISK4E-Lrhh0tw3Q");'></div>
+</div>
+<span class="text-xs text-slate-500 font-medium">+12 others attending</span>
+</div>
+</div>
+<button class="self-center bg-primary text-white rounded-lg px-4 py-2 text-sm font-bold">RSVP</button>
+</div>
+<div class="flex gap-6 bg-white dark:bg-slate-900 p-6 rounded-xl border border-primary/10 shadow-sm hover:border-primary/40 transition-colors">
+<div class="flex flex-col items-center justify-center bg-primary/10 text-primary rounded-xl px-4 py-2 h-fit">
+<span class="text-xl font-bold">22</span>
+<span class="text-xs font-bold uppercase tracking-widest">Oct</span>
+</div>
+<div class="flex flex-col gap-2 flex-1">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Headwrap Workshop</h3>
+<p class="text-sm text-slate-600 dark:text-slate-400 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span> Community Arts Center
+                                </p>
+<div class="flex items-center gap-2 mt-2">
+<div class="flex -space-x-2">
+<div class="size-8 rounded-full border-2 border-white bg-slate-200 bg-cover" data-alt="Attendee avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDU40lMDK6Pj7lBFqLghvV9dNCb-5srf1BqMtojPrxrpPm5gXvwzzJOzSbT7SbtBZAde1EZ0P7jTNTkt1S0CJ8SeJlxpJFL0Tb9d5r4Eyy-elW3N45AHr5A2yL4wLCJsvJRKUMiH28KbJbfjqHWh8PXhhCpwVRr0zxHqaGFLbXcZWE4377U47jHHvdZApT9O1Q85iN1Psx4zzeSW4gq9IEufTC8V8waAHIU031DM0272KiggxUnRFbYFmjeDrohORAFJSFfRjmxqfE");'></div>
+<div class="size-8 rounded-full border-2 border-white bg-slate-200 bg-cover" data-alt="Attendee avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAzVMcuCpj-UDRZue1peKEVs7OP97wwYYjh1lGlFp48VwtI1JiFoTEOw9aUtyU5EGH2ASD1XKwe2o7-szTHKii9GMjGVwFczaZVi-JiAPQKk4fTcdaFWf-T9ZGj2biFGZm1Q49LmjKc2GXDrt89-YNB5OKOACN-j2dkTALDjrHBEp3trLii9VAxenu-5SIuhmJJ4pDD4DSpKX2sxg48G9Wze76TvXkPrTfADWt2uTuUClesrkNofWH9IulvkghpaeMbueUyXANCMpc");'></div>
+</div>
+<span class="text-xs text-slate-500 font-medium">+8 others attending</span>
+</div>
+</div>
+<button class="self-center bg-primary text-white rounded-lg px-4 py-2 text-sm font-bold">RSVP</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-900 text-slate-400 py-12 px-10">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="col-span-1 md:col-span-1 flex flex-col gap-4">
+<div class="flex items-center gap-3 text-primary">
+<span class="material-symbols-outlined text-3xl">auto_stories</span>
+<h2 class="text-white text-xl font-bold tracking-tight">PinkLog</h2>
+</div>
+<p class="text-sm">Empowering survivors through community, fashion, and mutual support since 2024.</p>
+</div>
+<div>
+<h4 class="text-white font-bold mb-4">Community</h4>
+<ul class="flex flex-col gap-2 text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">Shared Gallery</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Survivor Stories</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Meetup Groups</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-bold mb-4">Resources</h4>
+<ul class="flex flex-col gap-2 text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">Style Guide</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Exchange Safety</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Support Forums</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-bold mb-4">Newsletter</h4>
+<p class="text-xs mb-3">Weekly styling tips and community highlights.</p>
+<div class="flex gap-2">
+<input class="bg-slate-800 border-none rounded-lg text-sm px-4 py-2 w-full focus:ring-1 focus:ring-primary" placeholder="Email address" type="email"/>
+<button class="bg-primary text-white rounded-lg px-4 py-2 font-bold hover:bg-primary/90 transition-colors">Join</button>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-slate-800 text-center text-xs">© 2024 PinkLog. All rights reserved. Built with love for survivors everywhere.</div>
+</footer>
+</div>
+</div>
+</body></html>

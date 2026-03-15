@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bridge365 - Employee Leave Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex min-h-screen flex-col overflow-x-hidden">
+<!-- Header / Navigation -->
+<header class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 md:px-10 py-3 sticky top-0 z-50">
+<div class="max-w-[1440px] mx-auto flex items-center justify-between gap-8">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-3xl font-bold">diamond</span>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Bridge365</h2>
+</div>
+<nav class="hidden lg:flex items-center gap-6">
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Dashboard</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Employees</a>
+<a class="text-primary text-sm font-bold border-b-2 border-primary py-1" href="#">Leave</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Payroll</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-1.5 border border-slate-200 dark:border-slate-700 focus-within:ring-2 focus-within:ring-primary/50 transition-all">
+<span class="material-symbols-outlined text-slate-400 text-xl">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48 placeholder:text-slate-400" placeholder="Search anything..." type="text"/>
+</div>
+<button class="flex items-center justify-center rounded-xl size-10 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-8 w-px bg-slate-200 dark:bg-slate-700 mx-1"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-bold text-slate-900 dark:text-white">Alex Rivera</p>
+<p class="text-[10px] text-slate-500">HR Administrator</p>
+</div>
+<div class="size-10 rounded-full bg-primary/20 flex items-center justify-center overflow-hidden border-2 border-primary/10">
+<img class="w-full h-full object-cover" data-alt="Profile picture of HR Administrator Alex Rivera" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbUDDYcGK42lOjSvz5jIBvh5DOh2UQosgxxL2liqTBAEt0a1KnJZ5PxYTHh9XW0XsIZD7zWyqHCQSM4CJGlrhkNWO3wBMIF6AP52N4-qYRsXeBzqY5kmZao6na84lVm7CQCp_nT6NTD1T1Tu2qcNs2o9pjj8GTOJTUDUL4h668zFsnH80cb5UcUc6TAnznqSY8cE3NmBMl9OM1yBtWyEZHaSutHSl16qi3HpEG35oR4CyAiiTSqebQ1Y5NM7jlEtErywXuK3nGcdA"/>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-[1440px] mx-auto w-full p-4 md:p-10 flex flex-col gap-8">
+<!-- Page Title & Hero Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="flex flex-col gap-2">
+<nav class="flex items-center gap-2 text-xs text-slate-500 mb-2">
+<span>Organization</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-primary font-medium">Leave Management</span>
+</nav>
+<h1 class="text-slate-900 dark:text-white text-3xl font-black leading-tight tracking-tight">Bridge365 - Employee Leave Management</h1>
+<p class="text-slate-500 dark:text-slate-400 text-base max-w-2xl">Manage and review employee leave requests, approve pending applications, and track attendance history across your organization.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-lg">download</span>
+                        Export to Excel
+                    </button>
+<button class="flex items-center gap-2 px-6 py-2.5 bg-primary text-white rounded-xl text-sm font-bold shadow-lg shadow-primary/20 hover:brightness-110 transition-all">
+<span class="material-symbols-outlined text-lg">add</span>
+                        New Leave Request
+                    </button>
+</div>
+</div>
+<!-- Stats Bar -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex items-center gap-4">
+<div class="size-12 rounded-xl bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+<span class="material-symbols-outlined">event_available</span>
+</div>
+<div>
+<p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">On Leave Today</p>
+<h4 class="text-2xl font-bold">14 Employees</h4>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex items-center gap-4">
+<div class="size-12 rounded-xl bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+<span class="material-symbols-outlined">pending_actions</span>
+</div>
+<div>
+<p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Pending Approval</p>
+<h4 class="text-2xl font-bold">28 Requests</h4>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex items-center gap-4">
+<div class="size-12 rounded-xl bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<div>
+<p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Approved (MTD)</p>
+<h4 class="text-2xl font-bold">156 Days</h4>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex items-center gap-4">
+<div class="size-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined">medical_services</span>
+</div>
+<div>
+<p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Sick Leave Rate</p>
+<h4 class="text-2xl font-bold">2.4%</h4>
+</div>
+</div>
+</div>
+<!-- Table Controls -->
+<div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+<div class="p-6 border-b border-slate-200 dark:border-slate-800 flex flex-col lg:flex-row gap-4 justify-between lg:items-center">
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-2 rounded-xl bg-primary text-white text-sm font-bold">All Requests</button>
+<button class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-sm font-medium hover:bg-slate-200 transition-colors">Pending</button>
+<button class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-sm font-medium hover:bg-slate-200 transition-colors">Approved</button>
+<button class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-sm font-medium hover:bg-slate-200 transition-colors">Rejected</button>
+<div class="w-px h-8 bg-slate-200 dark:bg-slate-700 mx-2"></div>
+<button class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-sm font-medium hover:bg-slate-200 flex items-center gap-2 transition-colors">
+                            Leave Type
+                            <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+<input class="pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-xl text-sm w-full md:w-64 placeholder:text-slate-400 focus:ring-2 focus:ring-primary/20" placeholder="Search employee or ID..." type="text"/>
+</div>
+<button class="p-2 bg-slate-100 dark:bg-slate-800 rounded-xl text-slate-600 dark:text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Table Content -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 text-slate-500 text-xs font-bold uppercase tracking-wider">
+<th class="px-6 py-4 w-12">
+<input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+</th>
+<th class="px-6 py-4">Employee</th>
+<th class="px-6 py-4">Leave Type</th>
+<th class="px-6 py-4">Start Date</th>
+<th class="px-6 py-4">End Date</th>
+<th class="px-6 py-4 text-center">Days</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full overflow-hidden bg-slate-200">
+<img class="w-full h-full object-cover" data-alt="Employee profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4WAxCDeM2dIL8zHCP2yaOq_UFpP76yEC63ZTmeT4XHv6-uBoUoKsEw17jMrMFm__H6lhSGqvHHpxLpzDnIpDt2ctsH5jCEYEvDciAAQ9TBZbWqvwqtQKNwjkytCtF62Ih_AYNqbia6ip3Ji-E1qvpBQSIwKhlmWYHqaBPTWtoVvVTfzxpTCmp-RIDMjjeiuxF12eq59xHqXh6Si5gx2M2gRFkpmIXS-4I9yQR9w4radPJHnUcrwuTCgGkW70I9LYWKwDid-lYTdk"/>
+</div>
+<div>
+<p class="text-sm font-bold">Sarah Jenkins</p>
+<p class="text-[11px] text-slate-500">UI/UX Designer • ID-2049</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300">
+                                        Annual Leave
+                                    </span>
+</td>
+<td class="px-6 py-4 text-sm font-medium">Oct 12, 2023</td>
+<td class="px-6 py-4 text-sm font-medium">Oct 15, 2023</td>
+<td class="px-6 py-4 text-sm text-center font-bold text-slate-600 dark:text-slate-400">4</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400">
+<span class="size-1.5 rounded-full bg-amber-500"></span>
+                                        Pending
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-1.5 text-slate-400 hover:text-emerald-500 transition-colors" title="Approve">
+<span class="material-symbols-outlined text-xl">check_circle</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-rose-500 transition-colors" title="Reject">
+<span class="material-symbols-outlined text-xl">cancel</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full overflow-hidden bg-slate-200">
+<img class="w-full h-full object-cover" data-alt="Employee profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdU6IDP-LcZ5SpcYu8BsBYivOnCzJA4gcNk6Y5xR1mnB8HK09h57OL6ZXF4v7jaxjA0GuTBVWflYtuy_HZIJcuPt7TLtdvjygqZaPCYk77C_U9VU3dKACKY8dFmfUju-tPU96EjixPbagdXBGtOvE0wk6pfEyIMAtonXai5KsrhAOynsj95DYSyO9jTf55cS8dzkMKhW2T5FLQnKqujpCUGgYYK9W8J9bd3r8r6fKD9zISM8IBTTpS9-HXZdQz-VEgWqJCYa5a4mc"/>
+</div>
+<div>
+<p class="text-sm font-bold">Michael Chen</p>
+<p class="text-[11px] text-slate-500">Backend Engineer • ID-1082</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-50 dark:bg-rose-900/20 text-rose-700 dark:text-rose-300">
+                                        Sick Leave
+                                    </span>
+</td>
+<td class="px-6 py-4 text-sm font-medium">Oct 09, 2023</td>
+<td class="px-6 py-4 text-sm font-medium">Oct 10, 2023</td>
+<td class="px-6 py-4 text-sm text-center font-bold text-slate-600 dark:text-slate-400">2</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400">
+<span class="size-1.5 rounded-full bg-emerald-500"></span>
+                                        Approved
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">visibility</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full overflow-hidden bg-slate-200">
+<img class="w-full h-full object-cover" data-alt="Employee profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX1uez574yEqLx6D6tPnY3WyDiuaUAUslk8pvWTj0wSd-JEiTH7OciNNMtpZGJr9DFMZCSmgc0tWL_kWa6zfLboHcyZT5-doP_N5_BMAL7Jp-nL4qj4Cn1pKc0k3yzEXu4MDl-chmrDIyZ1NC0HVYfjk0b78HpW5xHWZDOAAAlNEQ12iybPq_Z4PoTeKpkPc0jhV9so5BPf1_3PvewRsjadOyaBBxjIR_w9ZELlNnFJBYbWqOVy13rReasI87-CytmYKRAqdXijBw"/>
+</div>
+<div>
+<p class="text-sm font-bold">Emily Watson</p>
+<p class="text-[11px] text-slate-500">Project Manager • ID-3021</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-violet-50 dark:bg-violet-900/20 text-violet-700 dark:text-violet-300">
+                                        Maternity
+                                    </span>
+</td>
+<td class="px-6 py-4 text-sm font-medium">Nov 01, 2023</td>
+<td class="px-6 py-4 text-sm font-medium">Jan 30, 2024</td>
+<td class="px-6 py-4 text-sm text-center font-bold text-slate-600 dark:text-slate-400">90</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+<span class="size-1.5 rounded-full bg-slate-400"></span>
+                                        Rejected
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">info</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full overflow-hidden bg-slate-200">
+<img class="w-full h-full object-cover" data-alt="Employee profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTmPrGFDOWQ4JxurNyWYC8pmO3xzeNYxEqyveR8QJ4mTsUc43oG8kw87_ZerHY_XadfSiOOC57T1v7m6QVkO6mYrgL1QTpk1HZgRLNC7Va0od9HUbgo2QeaOPYUlTSkf9sDmBN8wQu6ULXgmZIqB_u-hCwqVI3cURuiPbVph33fWVnpQXeVpHbN2rrBM59mGCCh4RK996F5-LQZ11kZ6pM2mFvm5mb1Gmjz3EF9ex_ljsW3hN8QJoTjAZlUHCn3BuS1mDZXG-3JlA"/>
+</div>
+<div>
+<p class="text-sm font-bold">James Wilson</p>
+<p class="text-[11px] text-slate-500">Marketing Lead • ID-4491</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300">
+                                        Annual Leave
+                                    </span>
+</td>
+<td class="px-6 py-4 text-sm font-medium">Oct 14, 2023</td>
+<td class="px-6 py-4 text-sm font-medium">Oct 16, 2023</td>
+<td class="px-6 py-4 text-sm text-center font-bold text-slate-600 dark:text-slate-400">3</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400">
+<span class="size-1.5 rounded-full bg-amber-500"></span>
+                                        Pending
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-1.5 text-slate-400 hover:text-emerald-500 transition-colors">
+<span class="material-symbols-outlined text-xl">check_circle</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-rose-500 transition-colors">
+<span class="material-symbols-outlined text-xl">cancel</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Footer / Bulk Actions -->
+<div class="p-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-4">
+<p class="text-xs text-slate-500 font-medium"><span class="text-slate-900 dark:text-white font-bold">2</span> rows selected</p>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 text-xs font-bold rounded-lg hover:bg-emerald-200 transition-colors">Approve Selected</button>
+<button class="px-3 py-1.5 bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-400 text-xs font-bold rounded-lg hover:bg-rose-200 transition-colors">Reject Selected</button>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="text-xs text-slate-500">Rows per page:</span>
+<select class="bg-transparent border-none text-xs font-bold focus:ring-0 p-0 pr-6">
+<option>10</option>
+<option>25</option>
+<option>50</option>
+</select>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-1 text-slate-400 hover:text-primary disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">first_page</span>
+</button>
+<button class="p-1 text-slate-400 hover:text-primary disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<span class="text-xs font-bold px-2">Page 1 of 4</span>
+<button class="p-1 text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+<button class="p-1 text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined">last_page</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Calendar Integration Placeholder -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-bold">Leave Calendar Preview</h3>
+<div class="flex gap-2">
+<button class="p-2 bg-slate-50 dark:bg-slate-800 rounded-lg"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<button class="px-3 py-1 bg-slate-50 dark:bg-slate-800 rounded-lg text-xs font-bold uppercase">October 2023</button>
+<button class="p-2 bg-slate-50 dark:bg-slate-800 rounded-lg"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+<div class="aspect-[16/7] w-full bg-slate-50 dark:bg-slate-800/50 rounded-2xl flex items-center justify-center relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
+<span class="material-symbols-outlined text-4xl text-slate-300 dark:text-slate-700">calendar_month</span>
+<p class="absolute bottom-6 text-sm text-slate-400 font-medium">Interactive calendar visualization coming soon</p>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 flex flex-col gap-6">
+<h3 class="text-lg font-bold">Policy &amp; Compliance</h3>
+<div class="flex flex-col gap-4">
+<div class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border-l-4 border-primary">
+<p class="text-xs font-bold uppercase text-primary mb-1">Company Policy Update</p>
+<p class="text-sm font-medium">Starting Q4, all annual leave requests over 5 days require 2 weeks notice.</p>
+</div>
+<div class="flex items-center justify-between py-3 border-b border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400">description</span>
+<span class="text-sm font-medium">2023 Holiday List</span>
+</div>
+<button class="text-primary"><span class="material-symbols-outlined">download</span></button>
+</div>
+<div class="flex items-center justify-between py-3 border-b border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400">security</span>
+<span class="text-sm font-medium">Privacy Guidelines</span>
+</div>
+<button class="text-primary"><span class="material-symbols-outlined">download</span></button>
+</div>
+<button class="mt-2 w-full py-3 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs font-bold hover:bg-slate-200 transition-colors uppercase tracking-widest">View All Documents</button>
+</div>
+</div>
+</div>
+</main>
+<footer class="mt-auto border-t border-slate-200 dark:border-slate-800 py-8 bg-white dark:bg-slate-900">
+<div class="max-w-[1440px] mx-auto px-10 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-2 opacity-50">
+<span class="material-symbols-outlined text-lg">diamond</span>
+<span class="text-sm font-bold">Bridge365</span>
+</div>
+<p class="text-xs text-slate-500">© 2023 Bridge365 Human Resources Management System. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="text-xs text-slate-400 hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-xs text-slate-400 hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-xs text-slate-400 hover:text-primary transition-colors" href="#">Help Center</a>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

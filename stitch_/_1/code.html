@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login | HR &amp; Payroll Solutions</title>
+<!-- Tailwind CSS v3 CDN with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style data-purpose="custom-typography">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+<style data-purpose="layout-styling">
+    .login-container {
+      min-height: 100vh;
+      display: flex;
+    }
+    .image-section {
+      flex: 1;
+      display: none;
+    }
+    @media (min-width: 1024px) {
+      .image-section {
+        display: block;
+      }
+    }
+    .form-section {
+      width: 100%;
+      max-width: 540px;
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-900">
+<!-- BEGIN: MainContainer -->
+<main class="login-container">
+<!-- BEGIN: LoginFormSection -->
+<section class="form-section flex flex-col justify-center px-8 sm:px-12 lg:px-20 py-12">
+<!-- BEGIN: BrandLogo -->
+<div class="mb-12" data-purpose="branding">
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center">
+<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<span class="text-xl font-bold tracking-tight text-slate-800">LeaveFlow <span class="text-indigo-600">Payroll</span></span>
+</div>
+</div>
+<!-- END: BrandLogo -->
+<div class="max-w-md w-full mx-auto lg:mx-0">
+<header class="mb-10">
+<h1 class="text-3xl font-bold text-slate-900 mb-2">Welcome back</h1>
+<p class="text-slate-500">Enter your credentials to manage leave and payroll operations.</p>
+</header>
+<!-- BEGIN: LoginFields -->
+<form action="#" class="space-y-6" data-purpose="authentication-form" method="POST">
+<div class="space-y-2">
+<label class="text-sm font-medium text-slate-700" for="email">Work Email</label>
+<input class="block w-full px-4 py-3 rounded-xl border-slate-200 focus:border-indigo-500 focus:ring-indigo-500 transition-colors" id="email" name="email" placeholder="name@company.com" required="" type="email"/>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="text-sm font-medium text-slate-700" for="password">Password</label>
+<a class="text-sm font-semibold text-indigo-600 hover:text-indigo-500" href="#">Forgot password?</a>
+</div>
+<input class="block w-full px-4 py-3 rounded-xl border-slate-200 focus:border-indigo-500 focus:ring-indigo-500 transition-colors" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+</div>
+<div class="flex items-center">
+<input class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded" id="remember-me" name="remember-me" type="checkbox"/>
+<label class="ml-2 block text-sm text-slate-600" for="remember-me">Keep me logged in for 30 days</label>
+</div>
+<button class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3.5 px-4 rounded-xl shadow-lg shadow-indigo-100 transition-all duration-200 transform active:scale-[0.98]" type="submit">
+            Sign In to Dashboard
+          </button>
+</form>
+<!-- END: LoginFields -->
+<footer class="mt-10 pt-8 border-t border-slate-100">
+<p class="text-center lg:text-left text-sm text-slate-500">
+            Don't have an enterprise account? 
+            <a class="font-semibold text-indigo-600 hover:underline" href="#">Contact Sales</a>
+</p>
+</footer>
+</div>
+<!-- BEGIN: FormFooter -->
+<div class="mt-auto pt-10 flex gap-6 text-xs text-slate-400">
+<a class="hover:text-slate-600" href="#">Privacy Policy</a>
+<a class="hover:text-slate-600" href="#">Terms of Service</a>
+<a class="hover:text-slate-600" href="#">Support</a>
+</div>
+<!-- END: FormFooter -->
+</section>
+<!-- END: LoginFormSection -->
+<!-- BEGIN: HeroImageSection -->
+<section class="image-section relative overflow-hidden bg-slate-50">
+<!-- Background Decorative Elements -->
+<div class="absolute inset-0 z-0">
+<div class="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-indigo-100 rounded-full blur-3xl opacity-50"></div>
+<div class="absolute bottom-[-5%] left-[-5%] w-[400px] h-[400px] bg-blue-100 rounded-full blur-3xl opacity-50"></div>
+</div>
+<div class="relative z-10 h-full flex flex-col items-center justify-center p-12 text-center">
+<!-- Main Image Container -->
+<div class="w-full max-w-2xl bg-white rounded-2xl shadow-2xl p-4 mb-12 transform rotate-1 hover:rotate-0 transition-transform duration-500">
+<img alt="Modern office team working together" class="rounded-xl w-full h-auto object-cover" data-purpose="hero-illustration" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwvP-7KXNb3HOyzDMKNzUFcZ_jVlb0EjwFkvA_Sf5L7DhhQkLOhTwSqegDigt2EV0m435MCuUrLIIKegrWLptdlR_PCloNk8FkcyVGTKm7MA_wZX2i6QBPEvyGOEgQi4XC9Dvg6nqiaqYzObs0Q_i5YMi373uiLZAoFR2ndqUc7Gk7KAH5H_zC2eZRZl4okEIBECHj3N-0Y0xraMLXa_wYTw8cxzE1ispp0FRMHrRad_LSNtXpKwaKaF62A88mpkPIFyDcL4r6hUk"/>
+</div>
+<div class="max-w-md">
+<h2 class="text-2xl font-bold text-slate-800 mb-4">Streamline Your HR Operations</h2>
+<p class="text-slate-600 leading-relaxed">
+            The all-in-one platform for managing global annual leave, automated payroll processing, and employee engagement.
+          </p>
+</div>
+</div>
+</section>
+<!-- END: HeroImageSection -->
+</main>
+<!-- END: MainContainer -->
+</body></html>

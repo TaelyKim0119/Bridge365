@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HR Management Admin Dashboard</title>
+<!-- Tailwind CSS v3 CDN with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Chart.js for visualizations -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style data-purpose="custom-typography">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+<style data-purpose="layout-adjustments">
+    /* Custom scrollbar for data-heavy sections */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+<!-- BEGIN: MainLayout -->
+<div class="flex min-h-screen">
+<!-- BEGIN: Sidebar Navigation -->
+<aside class="w-64 bg-slate-900 text-white flex-shrink-0 hidden lg:flex flex-col" data-purpose="sidebar-nav">
+<div class="p-6 border-b border-slate-800">
+<h1 class="text-xl font-bold tracking-tight text-blue-400">HRCore Pro</h1>
+</div>
+<nav class="flex-1 p-4 space-y-2">
+<a class="flex items-center space-x-3 p-3 bg-blue-600 rounded-lg text-white" href="#">
+<svg class="h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center space-x-3 p-3 hover:bg-slate-800 rounded-lg text-slate-400 transition-colors" href="#">
+<svg class="h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Employees</span>
+</a>
+<a class="flex items-center space-x-3 p-3 hover:bg-slate-800 rounded-lg text-slate-400 transition-colors" href="#">
+<svg class="h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Leave Management</span>
+</a>
+<a class="flex items-center space-x-3 p-3 hover:bg-slate-800 rounded-lg text-slate-400 transition-colors" href="#">
+<svg class="h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Payroll</span>
+</a>
+</nav>
+<div class="p-6 border-t border-slate-800">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 bg-slate-700 rounded-full flex items-center justify-center font-bold text-sm">JS</div>
+<div>
+<p class="text-sm font-semibold">Jane Smith</p>
+<p class="text-xs text-slate-500">HR Director</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- END: Sidebar Navigation -->
+<!-- BEGIN: MainContent -->
+<main class="flex-1 flex flex-col min-w-0">
+<!-- BEGIN: Header -->
+<header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 sticky top-0 z-10" data-purpose="top-header">
+<h2 class="text-xl font-bold text-slate-800">Administrative Overview</h2>
+<div class="flex items-center space-x-4">
+<button class="p-2 text-slate-400 hover:text-slate-600 relative">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span class="absolute top-1 right-1 h-2 w-2 bg-red-500 rounded-full ring-2 ring-white"></span>
+</button>
+<div class="h-8 w-px bg-slate-200"></div>
+<span class="text-sm font-medium text-slate-600">October 26, 2023</span>
+</div>
+</header>
+<!-- END: Header -->
+<!-- BEGIN: DashboardBody -->
+<div class="p-8 space-y-8 overflow-y-auto">
+<!-- BEGIN: TopLevelStats -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6" data-purpose="summary-stats">
+<!-- Stat Card 1 -->
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+<div>
+<p class="text-sm font-medium text-slate-500 uppercase tracking-wider">Leave Today</p>
+<h3 class="text-3xl font-bold mt-1">24</h3>
+<p class="text-xs text-red-500 mt-2 font-medium">↑ 12% vs yesterday</p>
+</div>
+<div class="p-3 bg-blue-50 text-blue-600 rounded-lg">
+<svg class="h-8 w-8" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+<div>
+<p class="text-sm font-medium text-slate-500 uppercase tracking-wider">Payroll Status</p>
+<h3 class="text-3xl font-bold mt-1 text-amber-600">Processing</h3>
+<p class="text-xs text-slate-500 mt-2 font-medium">85% tasks completed</p>
+</div>
+<div class="p-3 bg-amber-50 text-amber-600 rounded-lg">
+<svg class="h-8 w-8" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+<div>
+<p class="text-sm font-medium text-slate-500 uppercase tracking-wider">Company Satisfaction</p>
+<h3 class="text-3xl font-bold mt-1">4.2<span class="text-base font-normal text-slate-400">/5.0</span></h3>
+<p class="text-xs text-green-500 mt-2 font-medium">↑ 0.3 from last month</p>
+</div>
+<div class="p-3 bg-green-50 text-green-600 rounded-lg">
+<svg class="h-8 w-8" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+</div>
+</section>
+<!-- END: TopLevelStats -->
+<!-- BEGIN: VisualizationsGrid -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-6" data-purpose="charts-section">
+<!-- Line Chart: Company-wide Leave Trends -->
+<div class="lg:col-span-2 bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h4 class="font-bold text-slate-800">Company-wide Leave Trends</h4>
+<select class="text-xs border-slate-200 rounded-md focus:ring-blue-500">
+<option>Last 6 Months</option>
+<option>Last 12 Months</option>
+</select>
+</div>
+<div class="h-[300px] w-full">
+<canvas id="leaveTrendsChart"></canvas>
+</div>
+</div>
+<!-- Pie Chart: Leave Types Distribution -->
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+<h4 class="font-bold text-slate-800 mb-6">Leave Types Distribution</h4>
+<div class="h-[300px] w-full flex items-center justify-center">
+<canvas id="leaveTypesChart"></canvas>
+</div>
+</div>
+</section>
+<!-- END: VisualizationsGrid -->
+<!-- BEGIN: PayrollAutomationSection -->
+<section class="bg-gradient-to-r from-blue-700 to-indigo-800 rounded-2xl p-8 text-white shadow-lg overflow-hidden relative" data-purpose="payroll-automation">
+<!-- Background decoration -->
+<div class="absolute top-0 right-0 -mt-10 -mr-10 opacity-10">
+<svg fill="currentColor" height="300" viewbox="0 0 24 24" width="300"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"></path></svg>
+</div>
+<div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="max-w-xl">
+<h3 class="text-2xl font-bold mb-2">Payroll Automation</h3>
+<p class="text-blue-100 text-sm leading-relaxed">
+                Streamline your monthly financial closing. Automatically generate and distribute secure digital paystubs to all active employees with a single click. All documents are encrypted and tracked for compliance.
+              </p>
+</div>
+<div class="flex-shrink-0">
+<button class="bg-white text-blue-700 px-8 py-3 rounded-lg font-bold shadow-xl hover:bg-blue-50 transition-all flex items-center space-x-2 active:scale-95" id="sendPaystubsBtn" onclick="this.innerHTML='&lt;span class=\'animate-spin inline-block w-4 h-4 border-2 border-blue-700 border-t-transparent rounded-full mr-2\'&gt;&lt;/span&gt;Processing...'; setTimeout(()=&gt;alert('Paystubs have been queued for sending!'), 2000)">
+<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"></path>
+</svg>
+<span>Send All Paystubs via Email</span>
+</button>
+</div>
+</div>
+</section>
+<!-- END: PayrollAutomationSection -->
+<!-- BEGIN: RecentActivity -->
+<section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-purpose="activity-log">
+<div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+<h4 class="font-bold text-slate-800">Pending Leave Requests</h4>
+<a class="text-sm text-blue-600 font-medium hover:underline" href="#">View All</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-slate-50 text-slate-500 uppercase text-xs font-semibold">
+<tr>
+<th class="px-6 py-3">Employee</th>
+<th class="px-6 py-3">Type</th>
+<th class="px-6 py-3">Dates</th>
+<th class="px-6 py-3">Status</th>
+<th class="px-6 py-3 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-xs font-bold">MK</div>
+<div>
+<div class="text-sm font-semibold">Michael Kim</div>
+<div class="text-xs text-slate-400">Software Engineer</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600">Annual Leave</td>
+<td class="px-6 py-4 text-sm text-slate-600">Oct 30 - Nov 05</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 text-xs font-medium bg-amber-100 text-amber-700 rounded-full">Pending Approval</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-sm text-blue-600 font-medium hover:text-blue-800">Review</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-xs font-bold">AL</div>
+<div>
+<div class="text-sm font-semibold">Alice Lawson</div>
+<div class="text-xs text-slate-400">UI Designer</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600">Sick Leave</td>
+<td class="px-6 py-4 text-sm text-slate-600">Oct 26 - Oct 27</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 text-xs font-medium bg-green-100 text-green-700 rounded-full">Approved</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-sm text-blue-600 font-medium hover:text-blue-800">View</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- END: RecentActivity -->
+</div>
+<!-- END: DashboardBody -->
+</main>
+<!-- END: MainContent -->
+</div>
+<!-- END: MainLayout -->
+<!-- BEGIN: ChartScripts -->
+<script data-purpose="charts-setup">
+    // Company-wide Leave Trends (Line Chart)
+    const leaveTrendsCtx = document.getElementById('leaveTrendsChart').getContext('2d');
+    new Chart(leaveTrendsCtx, {
+      type: 'line',
+      data: {
+        labels: ['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'],
+        datasets: [{
+          label: 'Total Absences',
+          data: [12, 19, 3, 5, 12, 24],
+          borderColor: '#2563eb',
+          backgroundColor: 'rgba(37, 99, 235, 0.1)',
+          fill: true,
+          tension: 0.4,
+          pointRadius: 4,
+          pointBackgroundColor: '#2563eb'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: { color: '#f1f5f9' },
+            ticks: { font: { si

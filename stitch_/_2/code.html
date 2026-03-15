@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Employee Dashboard - Leave Management</title>
+<!-- Tailwind CSS v3 CDN with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style data-purpose="custom-animations">
+    @keyframes progress {
+      0% { stroke-dasharray: 0 100; }
+    }
+    .circular-chart .circle {
+      animation: progress 1s ease-out forwards;
+    }
+  </style>
+<style data-purpose="layout-utilities">
+    /* Custom scrollbar for a cleaner look */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-900 flex h-screen overflow-hidden">
+<!-- BEGIN: Sidebar Navigation -->
+<aside class="w-64 bg-white border-r border-slate-200 flex flex-col h-full shrink-0 hidden md:flex">
+<div class="p-6 border-b border-slate-100">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold">L</div>
+<span class="text-xl font-bold tracking-tight text-slate-800">LeavePort</span>
+</div>
+</div>
+<nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+<a class="flex items-center gap-3 px-4 py-2 text-blue-600 bg-blue-50 rounded-lg font-medium" href="#">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        Dashboard
+      </a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 hover:bg-slate-50 rounded-lg transition-colors" href="#">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        Leave Requests
+      </a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 hover:bg-slate-50 rounded-lg transition-colors" href="#">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        Paystubs
+      </a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 hover:bg-slate-50 rounded-lg transition-colors" href="#">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        My Profile
+      </a>
+</nav>
+<div class="p-4 border-t border-slate-100">
+<div class="flex items-center gap-3 px-4 py-3">
+<div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden">
+<img alt="User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAF8YjLE9kF43wDvjvqmrpxexUrXFMAS83WmKVVg7y8EEKOzjB-IKWH9dTqtj1TdVVYPcd_z3kdzl8-ljzsl1xxhqH1ZsUToszX7VtAjh8uZG0SIGe1KdXGNsJfMeEU-fruIH6yCF4PnzfTIYwWtcxsfMH9wbFUwG1gktMcPRc_J2LJS-OEYFBJjNA8WvTwdKfsEF09wtmHQ5RaWg1MvkZCiaxRxE0Zyyy7JYQeacMYF8deYzqaTOiDGON6Fk4EgytgAMua6qVrM7I"/>
+</div>
+<div>
+<p class="text-sm font-semibold text-slate-800 leading-tight">Alex Johnson</p>
+<p class="text-xs text-slate-500">Software Engineer</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- END: Sidebar Navigation -->
+<!-- BEGIN: Main Content Area -->
+<main class="flex-1 overflow-y-auto bg-slate-50">
+<!-- BEGIN: Top Header -->
+<header class="sticky top-0 z-10 bg-white border-b border-slate-200 px-8 py-4 flex justify-between items-center">
+<h1 class="text-2xl font-bold text-slate-800">Employee Dashboard</h1>
+<div class="flex items-center gap-4">
+<button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors shadow-sm">
+          Request Leave
+        </button>
+<button class="p-2 text-slate-400 hover:text-slate-600">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+</header>
+<!-- END: Top Header -->
+<div class="p-8 max-w-7xl mx-auto space-y-8">
+<!-- BEGIN: Leave Statistics Section -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Leave Remaining Gauge Card -->
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col items-center" data-purpose="gauge-card">
+<h3 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-6 self-start">Annual Leave Remaining</h3>
+<div class="relative w-48 h-48">
+<svg class="w-full h-full circular-chart text-blue-600" viewbox="0 0 36 36">
+<path class="stroke-slate-100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-width="3"></path>
+<path class="circle stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="72, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-4xl font-bold text-slate-800">18</span>
+<span class="text-sm text-slate-500 font-medium">Days Left</span>
+</div>
+</div>
+<p class="mt-6 text-xs text-slate-400">Total Entitlement: 25 Days</p>
+</div>
+<!-- Monthly Leave Usage Bar Chart Card -->
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm lg:col-span-2" data-purpose="chart-card">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-sm font-semibold text-slate-500 uppercase tracking-wider">Leave Usage by Month</h3>
+<span class="text-xs font-medium bg-slate-100 text-slate-600 px-2 py-1 rounded">2023 YTD</span>
+</div>
+<!-- Bar Chart Representation -->
+<div class="flex items-end justify-between h-48 gap-2 pt-4">
+<!-- Jan -->
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-blue-100 rounded-t-md hover:bg-blue-200 transition-colors" style="height: 20%;"></div>
+<span class="text-[10px] font-medium text-slate-400">Jan</span>
+</div>
+<!-- Feb -->
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-blue-100 rounded-t-md hover:bg-blue-200 transition-colors" style="height: 40%;"></div>
+<span class="text-[10px] font-medium text-slate-400">Feb</span>
+</div>
+<!-- Mar -->
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-blue-600 rounded-t-md" style="height: 80%;"></div>
+<span class="text-[10px] font-medium text-slate-400">Mar</span>
+</div>
+<!-- Apr -->
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-blue-100 rounded-t-md hover:bg-blue-200 transition-colors" style="height: 10%;"></div>
+<span class="text-[10px] font-medium text-slate-400">Apr</span>
+</div>
+<!-- May -->
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-blue-100 rounded-t-md hover:bg-blue-200 transition-colors" style="height: 30%;"></div>
+<span class="text-[10px] font-medium text-slate-400">May</span>
+</div>
+<!-- Jun -->
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-blue-600 rounded-t-md" style="height: 60%;"></div>
+<span class="text-[10px] font-medium text-slate-400">Jun</span>
+</div>
+<!-- Jul -->
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-slate-100 rounded-t-md" style="height: 5%;"></div>
+<span class="text-[10px] font-medium text-slate-400">Jul</span>
+</div>
+<!-- Aug -->
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-slate-100 rounded-t-md" style="height: 5%;"></div>
+<span class="text-[10px] font-medium text-slate-400">Aug</span>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Leave Statistics Section -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- BEGIN: Upcoming Leaves Section -->
+<section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-purpose="upcoming-leaves">
+<div class="p-6 border-b border-slate-100 flex justify-between items-center">
+<h3 class="text-sm font-semibold text-slate-500 uppercase tracking-wider">Upcoming Leaves</h3>
+<a class="text-xs font-semibold text-blue-600 hover:text-blue-700" href="#">View Calendar</a>
+</div>
+<ul class="divide-y divide-slate-100">
+<!-- Leave Item 1 -->
+<li class="p-4 flex items-center justify-between hover:bg-slate-50 transition-colors">
+<div class="flex items-center gap-4">
+<div class="flex flex-col items-center justify-center w-12 h-12 bg-blue-50 text-blue-600 rounded-lg">
+<span class="text-xs font-bold leading-none uppercase">Oct</span>
+<span class="text-lg font-black">12</span>
+</div>
+<div>
+<p class="font-semibold text-slate-800">Annual Vacation</p>
+<p class="text-sm text-slate-500">Oct 12 - Oct 16 • 5 Days</p>
+</div>
+</div>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700">Approved</span>
+</li>
+<!-- Leave Item 2 -->
+<li class="p-4 flex items-center justify-between hover:bg-slate-50 transition-colors">
+<div class="flex items-center gap-4">
+<div class="flex flex-col items-center justify-center w-12 h-12 bg-indigo-50 text-indigo-600 rounded-lg">
+<span class="text-xs font-bold leading-none uppercase">Nov</span>
+<span class="text-lg font-black">04</span>
+</div>
+<div>
+<p class="font-semibold text-slate-800">Personal Day</p>
+<p class="text-sm text-slate-500">Nov 04 - Nov 04 • 1 Day</p>
+</div>
+</div>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700">Pending</span>
+</li>
+<!-- Empty state filler -->
+<li class="p-8 text-center bg-slate-50/30">
+<p class="text-sm text-slate-400">Plan your next time off to keep work-life balance healthy.</p>
+</li>
+</ul>
+</section>
+<!-- END: Upcoming Leaves Section -->
+<!-- BEGIN: Recent Paystubs Section -->
+<section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-purpose="recent-paystubs">
+<div class="p-6 border-b border-slate-100 flex justify-between items-center">
+<h3 class="text-sm font-semibold text-slate-500 uppercase tracking-wider">My Recent Paystubs</h3>
+<a class="text-xs font-semibold text-blue-600 hover:text-blue-700" href="#">All Statements</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-slate-50 text-slate-500 text-[10px] uppercase font-bold tracking-widest">
+<th class="px-6 py-3">Pay Period</th>
+<th class="px-6 py-3">Net Pay</th>
+<th class="px-6 py-3 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4">
+<p class="text-sm font-medium text-slate-800">Sept 15 - Sept 30, 2023</p>
+<p class="text-xs text-slate-400 font-normal">Paid on Oct 1, 2023</p>
+</td>
+<td class="px-6 py-4 text-sm font-semibold text-slate-700">$4,250.00</td>
+<td class="px-6 py-4 text-right">
+<button class="text-blue-600 hover:text-blue-800">
+<svg class="w-5 h-5 ml-auto" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4">
+<p class="text-sm font-medium text-slate-800">Sept 1 - Sept 14, 2023</p>
+<p class="text-xs text-slate-400 font-normal">Paid on Sept 15, 2023</p>
+</td>
+<td class="px-6 py-4 text-sm font-semibold text-slate-700">$4,250.00</td>
+<td class="px-6 py-4 text-right">
+<button class="text-blue-600 hover:text-blue-800">
+<svg class="w-5 h-5 ml-auto" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4">
+<p class="text-sm font-medium text-slate-800">Aug 15 - Aug 31, 2023</p>
+<p class="text-xs text-slate-400 font-normal">Paid on Sept 1, 2023</p>
+</td>
+<td class="px-6 py-4 text-sm font-semibold text-slate-700">$4,250.00</td>
+<td class="px-6 py-4 text-right">
+<button class="text-blue-600 hover:text-blue-800">
+<svg class="w-5 h-5 ml-auto" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- END: Recent Paystubs Section -->
+</div>
+</div>
+</main>
+<!-- END: Main Content Area -->
+</body></html>

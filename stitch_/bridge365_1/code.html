@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bridge365 - Attendance Calendar</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased font-display">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-64 bg-slate-900 dark:bg-slate-950 flex flex-col shrink-0 border-r border-slate-800">
+<div class="p-6 flex items-center gap-3">
+<div class="size-10 bg-primary rounded-xl flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-2xl">link</span>
+</div>
+<div>
+<h1 class="text-white text-lg font-bold leading-none">Bridge365</h1>
+<p class="text-slate-400 text-xs mt-1">HR Admin Panel</p>
+</div>
+</div>
+<nav class="flex-1 px-4 py-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-primary text-white rounded-xl" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="text-sm font-medium">Attendance Calendar</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="text-sm font-medium">Leave Requests</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium">Employees</span>
+</a>
+<div class="pt-4 pb-2 px-3">
+<p class="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Administration</p>
+</div>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<!-- Quick Stats Section in Sidebar -->
+<div class="p-4 bg-slate-800/50 m-4 rounded-xl space-y-4">
+<div class="space-y-1">
+<p class="text-slate-400 text-[10px] font-bold uppercase tracking-wider">Quick Insights</p>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-slate-300 text-xs">On Leave Today</span>
+<span class="bg-primary/20 text-primary text-xs font-bold px-2 py-0.5 rounded-full">12</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-slate-300 text-xs">Pending Requests</span>
+<span class="bg-yellow-500/20 text-yellow-500 text-xs font-bold px-2 py-0.5 rounded-full">08</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-slate-300 text-xs">Upcoming Holidays</span>
+<span class="bg-blue-500/20 text-blue-500 text-xs font-bold px-2 py-0.5 rounded-full">02</span>
+</div>
+</div>
+<div class="p-4">
+<button class="w-full py-3 bg-primary hover:bg-primary/90 text-white rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+                    New Request
+                </button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col overflow-hidden">
+<!-- Header -->
+<header class="h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-8 shrink-0">
+<div class="flex items-center gap-4">
+<h2 class="text-xl font-bold text-slate-800 dark:text-white">Attendance Calendar</h2>
+<div class="flex bg-slate-100 dark:bg-slate-800 rounded-lg p-1">
+<button class="px-4 py-1.5 text-xs font-bold bg-white dark:bg-slate-700 rounded shadow-sm">Monthly</button>
+<button class="px-4 py-1.5 text-xs font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400">Weekly</button>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-slate-400 text-lg">search</span>
+<input class="pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-xl text-sm w-64 focus:ring-1 focus:ring-primary" placeholder="Search employee..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-8 w-[1px] bg-slate-200 dark:bg-slate-800 mx-1"></div>
+<div class="flex items-center gap-3 pl-2">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold leading-none">Sarah Jenkins</p>
+<p class="text-[10px] text-slate-500 font-medium">HR Director</p>
+</div>
+<img alt="Profile" class="size-9 rounded-full border border-slate-200" data-alt="Profile photo of the HR administrator" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5gbxA0kza25sP1NlU-RIXtzjYB5nNBsZL048GeS6smMMg7Cl2LEj70IgOpejx35pgqSlPYoeDXU8YkI-p4qP9nh3TI-7z-d1GkP2yBTlMGlJy8vGbqMVn2QbjugIGQ4BYp9vEA7BheLdLBAw4-xaal7LN7pPCiDJRwJ2ZukTE7qwj5ekJU2lZZGu5BIBOr3tOH4rd3upSsz5a10s1EDnbPOawHqA1KU3iOyfSjwg3FlFtzjlDEjhqXKTupEodTSX85edUfB-4l14"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-8 bg-slate-50 dark:bg-background-dark/50">
+<!-- Calendar Controls -->
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-4">
+<button class="p-2 bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100">
+<span class="material-symbols-outlined leading-none">chevron_left</span>
+</button>
+<h3 class="text-lg font-bold">October 2023</h3>
+<button class="p-2 bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100">
+<span class="material-symbols-outlined leading-none">chevron_right</span>
+</button>
+<button class="ml-2 px-4 py-2 text-sm font-medium text-slate-600 bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100">Today</button>
+</div>
+<!-- Legend -->
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="size-3 rounded-full bg-primary"></span>
+<span class="text-xs font-medium text-slate-600 dark:text-slate-400">Annual</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-3 rounded-full bg-blue-500"></span>
+<span class="text-xs font-medium text-slate-600 dark:text-slate-400">Personal</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-3 rounded-full bg-red-500"></span>
+<span class="text-xs font-medium text-slate-600 dark:text-slate-400">Sick Leave</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-3 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-medium text-slate-600 dark:text-slate-400">Holiday</span>
+</div>
+</div>
+</div>
+<!-- Interactive Calendar Grid -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="grid grid-cols-7 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+<div class="py-3 text-center text-xs font-bold text-slate-500 uppercase tracking-widest">Mon</div>
+<div class="py-3 text-center text-xs font-bold text-slate-500 uppercase tracking-widest">Tue</div>
+<div class="py-3 text-center text-xs font-bold text-slate-500 uppercase tracking-widest">Wed</div>
+<div class="py-3 text-center text-xs font-bold text-slate-500 uppercase tracking-widest">Thu</div>
+<div class="py-3 text-center text-xs font-bold text-slate-500 uppercase tracking-widest">Fri</div>
+<div class="py-3 text-center text-xs font-bold text-slate-500 uppercase tracking-widest">Sat</div>
+<div class="py-3 text-center text-xs font-bold text-slate-500 uppercase tracking-widest">Sun</div>
+</div>
+<div class="grid grid-cols-7 grid-rows-5 divide-x divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Empty cells for start of month -->
+<div class="h-32 p-3 bg-slate-50/30 dark:bg-slate-900/50"></div>
+<div class="h-32 p-3 bg-slate-50/30 dark:bg-slate-900/50"></div>
+<div class="h-32 p-3 bg-slate-50/30 dark:bg-slate-900/50"></div>
+<!-- Day 1 -->
+<div class="h-32 p-3 hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<span class="text-sm font-medium text-slate-400">1</span>
+</div>
+<!-- Day 2 -->
+<div class="h-32 p-3 hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<span class="text-sm font-medium text-slate-400">2</span>
+<div class="mt-2 space-y-1">
+<div class="bg-red-500/10 text-red-600 text-[10px] font-bold px-2 py-1 rounded-lg flex items-center gap-1">
+<span class="size-1.5 rounded-full bg-red-500"></span>
+                                    Mark R.
+                                </div>
+</div>
+</div>
+<div class="h-32 p-3 bg-slate-50/30 dark:bg-slate-900/50 flex justify-end"><span class="text-sm font-medium text-slate-400">3</span></div>
+<div class="h-32 p-3 bg-slate-50/30 dark:bg-slate-900/50 flex justify-end"><span class="text-sm font-medium text-slate-400">4</span></div>
+<!-- Row 2 -->
+<div class="h-32 p-3">
+<span class="text-sm font-medium">5</span>
+<div class="mt-2 space-y-1">
+<div class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-1 rounded-lg flex items-center gap-1">
+<span class="size-1.5 rounded-full bg-primary"></span>
+                                    Alice W.
+                                </div>
+</div>
+</div>
+<div class="h-32 p-3">
+<span class="text-sm font-medium">6</span>
+<div class="mt-2 space-y-1">
+<div class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-1 rounded-lg flex items-center gap-1">
+<span class="size-1.5 rounded-full bg-primary"></span>
+                                    Alice W.
+                                </div>
+<div class="bg-blue-500/10 text-blue-600 text-[10px] font-bold px-2 py-1 rounded-lg flex items-center gap-1">
+<span class="size-1.5 rounded-full bg-blue-500"></span>
+                                    James L.
+                                </div>
+</div>
+</div>
+<div class="h-32 p-3 bg-primary/5">
+<span class="text-sm font-bold text-primary">7</span>
+<div class="mt-2 space-y-1">
+<div class="bg-primary text-white text-[10px] font-bold px-2 py-1 rounded-lg flex items-center gap-1 shadow-sm shadow-primary/30">
+<span class="size-1.5 rounded-full bg-white"></span>
+                                    Alice W.
+                                </div>
+<div class="bg-blue-500/10 text-blue-600 text-[10px] font-bold px-2 py-1 rounded-lg flex items-center gap-1">
+<span class="size-1.5 rounded-full bg-blue-500"></span>
+                                    James L.
+                                </div>
+</div>
+</div>
+<div class="h-32 p-3">
+<span class="text-sm font-medium">8</span>
+</div>
+<div class="h-32 p-3">
+<span class="text-sm font-medium">9</span>
+<div class="mt-2 space-y-1">
+<div class="bg-emerald-500 text-white text-[10px] font-bold px-2 py-1 rounded-lg flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">celebration</span>
+                                    Local Holiday
+                                </div>
+</div>
+</div>
+<div class="h-32 p-3 bg-slate-50/30 dark:bg-slate-900/50"></div>
+<div class="h-32 p-3 bg-slate-50/30 dark:bg-slate-900/50"></div>
+<!-- Row 3 -->
+<div class="h-32 p-3">
+<span class="text-sm font-medium">12</span>
+</div>
+<div class="h-32 p-3">
+<span class="text-sm font-medium">13</span>
+</div>
+<div class="h-32 p-3">
+<span class="text-sm font-medium text-slate-900 dark:text-white">14</span>
+<div class="mt-2 space-y-1">
+<div class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-1 rounded-lg flex items-center gap-1">
+<span class="size-1.5 rounded-full bg-primary"></span>
+                                    Robert P.
+                                </div>
+<div class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-1 rounded-lg flex items-center gap-1">
+<span class="size-1.5 rounded-full bg-primary"></span>
+                                    Sarah G.
+                                </div>
+</div>
+</div>
+<div class="h-32 p-3">
+<span class="text-sm font-medium">15</span>
+</div>
+<div class="h-32 p-3">
+<span class="text-sm font-medium">16</span>
+</div>
+<div class="h-32 p-3 bg-slate-50/30 dark:bg-slate-900/50"></div>
+<div class="h-32 p-3 bg-slate-50/30 dark:bg-slate-900/50"></div>
+<!-- Row 4 -->
+<div class="h-32 p-3">
+<span class="text-sm font-medium">19</span>
+</div>
+<div class="h-32 p-3">
+<span class="text-sm font-medium">20</span>
+</div>
+<div class="h-32 p-3">
+<span class="text-sm font-medium">21</span>
+</div>
+<div class="h-32 p-3">
+<span class="text-sm font-medium">22</span>
+</div>
+<div class="h-32 p-3">
+<span class="text-sm font-medium">23</span>
+</div>
+<div class="h-32 p-3 bg-slate-50/30 dark:bg-slate-900/50"></div>
+<div class="h-32 p-3 bg-slate-50/30 dark:bg-slate-900/50"></div>
+</div>
+</div>
+<!-- Upcoming Section Below Calendar -->
+<div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800">
+<div class="flex items-center justify-between mb-4">
+<h4 class="font-bold text-sm">On Leave Today</h4>
+<span class="text-xs text-primary font-bold">See all</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<img alt="Alice" class="size-8 rounded-full" data-alt="Avatar of Alice Watson" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTCw74PeiDn1AHyJxke8JxIzEjJT6ffWA9ZwkiL6kJoLuwEBikEqTq1AWBPG0x-EGR_eLHuMAjY7xhqevc3k0GcOVdvCMKjnEzAAnI-R2wCBSFWZDYb9TpLxhTRmfBhLPA58ioRk1hYr0V-aRwOEZFSiB-_x0tA0U9OYzl6iuTwmEmpLl-HmGCxToHfhpXmICl7TV3pm5XjNntA3feXVSPJUP9lhFP-nv8BvMIGsjYWduPWqHLoMZhcDIqwLO41CGA13APaI64l9g"/>
+<div>
+<p class="text-xs font-bold leading-none">Alice Watson</p>
+<p class="text-[10px] text-slate-500">Annual Leave</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<img alt="James" class="size-8 rounded-full" data-alt="Avatar of James Lee" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVJ3C3nqjPJFZPbouq7Hetsrxp4dyVEgr1UfSo22KDP9tMfd4s7P27lb1ZqurOLnizakaV21aKj8AKLuRrGFI6UIbOUc4Lmkkgg7pgEnLKvaae9z8e7SfiK54OhT_EUtoeCT76XqXr2y5lY_icwzYwWbYRwgChZZxhpjkHMf-0Iev5oDh5LsoCcBHjRoGejOnzEhdCkKgPms8CIv0Egnu3UZP9_EbZKyzXYAddXpzL8fOT3HLN1kEJzjvlUqzL0myLKrMIcjnkRk0"/>
+<div>
+<p class="text-xs font-bold leading-none">James Lee</p>
+<p class="text-[10px] text-slate-500">Personal Leave</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800">
+<div class="flex items-center justify-between mb-4">
+<h4 class="font-bold text-sm">Pending Approval</h4>
+<span class="text-xs text-primary font-bold">Review</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex it
