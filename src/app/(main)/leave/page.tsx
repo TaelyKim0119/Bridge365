@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { CalendarDays, Plus, Check, X } from "lucide-react";
 
 interface LeaveRequest {
   id: number;
@@ -27,9 +26,9 @@ interface LeaveBalance {
 const typeLabels: Record<string, string> = { ANNUAL: "연차", HALF: "반차", SICK: "병가" };
 const statusLabels: Record<string, string> = { PENDING: "대기", APPROVED: "승인", REJECTED: "반려" };
 const statusColors: Record<string, string> = {
-  PENDING: "bg-amber-100 text-amber-700",
-  APPROVED: "bg-green-100 text-green-700",
-  REJECTED: "bg-red-100 text-red-700",
+  PENDING: "bg-amber-500/20 text-amber-600",
+  APPROVED: "bg-emerald-500/20 text-emerald-600",
+  REJECTED: "bg-slate-200 text-slate-600",
 };
 
 export default function LeavePage() {
@@ -81,138 +80,161 @@ export default function LeavePage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold mb-6">연차 관리</h1>
+      <div className="flex items-center justify-between mb-6">
+        <h1 className="text-xl font-bold text-slate-800">Leave Management</h1>
+      </div>
 
+      {/* Tabs */}
       <div className="flex gap-2 mb-6">
         {[
-          { key: "request", label: "연차 요청" },
-          { key: "status", label: "연차 현황판" },
-          { key: "new", label: "연차 신청" },
+          { key: "request", label: "All Requests", icon: "list_alt" },
+          { key: "status", label: "Leave Status", icon: "bar_chart" },
+          { key: "new", label: "New Request", icon: "add" },
         ].map((t) => (
           <button
             key={t.key}
             onClick={() => setTab(t.key as typeof tab)}
-            className={`px-4 py-2 rounded-lg text-sm font-medium ${
-              tab === t.key ? "bg-blue-600 text-white" : "bg-white border border-gray-300 text-gray-700"
+            className={`px-4 py-2 rounded-xl text-sm font-medium flex items-center gap-2 transition-colors ${
+              tab === t.key
+                ? "bg-[#ec5b13] text-white"
+                : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-50"
             }`}
           >
-            {t.key === "new" && <Plus size={16} className="inline mr-1" />}
+            <span className="material-symbols-outlined text-sm">{t.icon}</span>
             {t.label}
           </button>
         ))}
       </div>
 
       {message && (
-        <div className="p-4 bg-blue-50 text-blue-700 rounded-lg mb-4 text-sm">{message}</div>
+        <div className="p-4 bg-[#ec5b13]/10 text-[#ec5b13] rounded-xl mb-4 text-sm font-medium">{message}</div>
       )}
 
-      {/* 연차 요청 목록 */}
+      {/* Leave Requests Table */}
       {tab === "request" && (
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <h2 className="text-lg font-semibold mb-4">연차 요청 목록</h2>
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="p-6 border-b border-slate-100">
+            <h2 className="font-bold text-sm">연차 요청 목록</h2>
+          </div>
           {requests.length === 0 ? (
-            <p className="text-gray-500 text-sm">연차 요청이 없습니다</p>
+            <p className="text-slate-400 text-sm p-6 text-center">연차 요청이 없습니다</p>
           ) : (
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-gray-200">
-                  <th className="text-left py-3 px-4">신청자</th>
-                  <th className="text-left py-3 px-4">부서</th>
-                  <th className="text-center py-3 px-4">유형</th>
-                  <th className="text-left py-3 px-4">기간</th>
-                  <th className="text-center py-3 px-4">일수</th>
-                  <th className="text-left py-3 px-4">사유</th>
-                  <th className="text-center py-3 px-4">상태</th>
-                  <th className="text-center py-3 px-4">처리</th>
-                </tr>
-              </thead>
-              <tbody>
-                {requests.map((req) => (
-                  <tr key={req.id} className="border-b border-gray-100">
-                    <td className="py-3 px-4 font-medium">{req.user.name}</td>
-                    <td className="py-3 px-4 text-gray-500">{req.user.department}</td>
-                    <td className="py-3 px-4 text-center">{typeLabels[req.type] || req.type}</td>
-                    <td className="py-3 px-4 text-gray-500">
-                      {new Date(req.startDate).toLocaleDateString("ko-KR")} ~{" "}
-                      {new Date(req.endDate).toLocaleDateString("ko-KR")}
-                    </td>
-                    <td className="py-3 px-4 text-center">{req.days}</td>
-                    <td className="py-3 px-4 text-gray-500">{req.reason || "-"}</td>
-                    <td className="py-3 px-4 text-center">
-                      <span className={`px-2 py-1 rounded text-xs font-medium ${statusColors[req.status]}`}>
-                        {statusLabels[req.status]}
-                      </span>
-                    </td>
-                    <td className="py-3 px-4 text-center">
-                      {req.status === "PENDING" && (
-                        <div className="flex gap-1 justify-center">
-                          <button
-                            onClick={() => handleApprove(req.id, "APPROVED")}
-                            className="p-1 bg-green-100 text-green-700 rounded hover:bg-green-200"
-                            title="승인"
-                          >
-                            <Check size={16} />
-                          </button>
-                          <button
-                            onClick={() => handleApprove(req.id, "REJECTED")}
-                            className="p-1 bg-red-100 text-red-700 rounded hover:bg-red-200"
-                            title="반려"
-                          >
-                            <X size={16} />
-                          </button>
-                        </div>
-                      )}
-                      {req.status !== "PENDING" && (
-                        <span className="text-xs text-gray-400">{req.approvedBy}</span>
-                      )}
-                    </td>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm text-left">
+                <thead className="bg-slate-50 text-slate-500 text-[10px] uppercase font-bold tracking-widest">
+                  <tr>
+                    <th className="px-6 py-3">Employee</th>
+                    <th className="px-6 py-3">Leave Type</th>
+                    <th className="px-6 py-3">Start Date</th>
+                    <th className="px-6 py-3">End Date</th>
+                    <th className="px-6 py-3">Days</th>
+                    <th className="px-6 py-3">Status</th>
+                    <th className="px-6 py-3 text-right">Actions</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {requests.map((req) => (
+                    <tr key={req.id} className="hover:bg-slate-50 transition-colors">
+                      <td className="px-6 py-4">
+                        <div className="flex items-center gap-3">
+                          <div className="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-xs font-bold text-slate-600">
+                            {req.user.name.charAt(0)}
+                          </div>
+                          <div>
+                            <p className="font-semibold text-slate-800 text-xs">{req.user.name}</p>
+                            <p className="text-[10px] text-slate-400">{req.user.department}</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="px-6 py-4">
+                        <span className={`inline-flex items-center gap-1.5 text-xs font-bold ${
+                          req.type === "ANNUAL" ? "text-[#ec5b13]" : req.type === "SICK" ? "text-red-500" : "text-blue-500"
+                        }`}>
+                          <span className={`w-1.5 h-1.5 rounded-full ${
+                            req.type === "ANNUAL" ? "bg-[#ec5b13]" : req.type === "SICK" ? "bg-red-500" : "bg-blue-500"
+                          }`}></span>
+                          {typeLabels[req.type] || req.type}
+                        </span>
+                      </td>
+                      <td className="px-6 py-4 text-slate-600 text-xs">{new Date(req.startDate).toLocaleDateString("ko-KR")}</td>
+                      <td className="px-6 py-4 text-slate-600 text-xs">{new Date(req.endDate).toLocaleDateString("ko-KR")}</td>
+                      <td className="px-6 py-4 text-slate-600 text-xs font-bold">{req.days}</td>
+                      <td className="px-6 py-4">
+                        <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${statusColors[req.status]}`}>
+                          {statusLabels[req.status]}
+                        </span>
+                      </td>
+                      <td className="px-6 py-4 text-right">
+                        {req.status === "PENDING" ? (
+                          <div className="flex gap-1 justify-end">
+                            <button
+                              onClick={() => handleApprove(req.id, "APPROVED")}
+                              className="p-1.5 bg-emerald-100 text-emerald-600 rounded-lg hover:bg-emerald-200 transition-colors"
+                              title="승인"
+                            >
+                              <span className="material-symbols-outlined text-sm">check</span>
+                            </button>
+                            <button
+                              onClick={() => handleApprove(req.id, "REJECTED")}
+                              className="p-1.5 bg-red-100 text-red-600 rounded-lg hover:bg-red-200 transition-colors"
+                              title="반려"
+                            >
+                              <span className="material-symbols-outlined text-sm">close</span>
+                            </button>
+                          </div>
+                        ) : (
+                          <span className="text-xs text-slate-400">{req.approvedBy}</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
         </div>
       )}
 
-      {/* 연차 현황판 */}
+      {/* Leave Status Dashboard */}
       {tab === "status" && (
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
-            <CalendarDays size={20} /> 전체 연차 현황
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+          <h2 className="font-bold text-sm mb-4 flex items-center gap-2">
+            <span className="material-symbols-outlined text-[#ec5b13]">bar_chart</span>
+            전체 연차 현황
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {balances.map((b) => (
-              <div key={b.userId} className="border border-gray-200 rounded-lg p-4">
-                <p className="font-medium">{b.user?.name || `직원 #${b.userId}`}</p>
-                <p className="text-xs text-gray-500 mb-3">{b.user?.department}</p>
+              <div key={b.userId} className="border border-slate-200 rounded-xl p-4">
+                <p className="font-semibold text-sm">{b.user?.name || `직원 #${b.userId}`}</p>
+                <p className="text-[10px] text-slate-500 mb-3">{b.user?.department}</p>
                 <div className="flex justify-between text-sm mb-2">
-                  <span>사용 {b.usedDays}일</span>
-                  <span className="font-bold text-blue-600">잔여 {b.remainDays}일</span>
+                  <span className="text-slate-500">사용 {b.usedDays}일</span>
+                  <span className="font-bold text-[#ec5b13]">잔여 {b.remainDays}일</span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-2">
+                <div className="w-full bg-slate-100 rounded-full h-2">
                   <div
-                    className="bg-blue-500 h-2 rounded-full transition-all"
+                    className="bg-[#ec5b13] h-2 rounded-full transition-all"
                     style={{ width: `${(b.usedDays / b.totalDays) * 100}%` }}
                   />
                 </div>
-                <p className="text-xs text-gray-400 mt-1 text-right">총 {b.totalDays}일</p>
+                <p className="text-[10px] text-slate-400 mt-1 text-right">총 {b.totalDays}일</p>
               </div>
             ))}
           </div>
         </div>
       )}
 
-      {/* 연차 신청 폼 */}
+      {/* New Leave Request Form */}
       {tab === "new" && (
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 max-w-lg">
-          <h2 className="text-lg font-semibold mb-4">연차 신청</h2>
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 max-w-lg">
+          <h2 className="font-bold text-sm mb-4">연차 신청</h2>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">유형</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1">유형</label>
               <select
                 value={form.type}
                 onChange={(e) => setForm({ ...form, type: e.target.value })}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-4 py-3 border border-slate-200 rounded-xl outline-none focus:ring-1 focus:ring-[#ec5b13] focus:border-[#ec5b13]"
               >
                 <option value="ANNUAL">연차</option>
                 <option value="HALF">반차</option>
@@ -221,51 +243,51 @@ export default function LeavePage() {
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">시작일</label>
+                <label className="block text-sm font-medium text-slate-700 mb-1">시작일</label>
                 <input
                   type="date"
                   value={form.startDate}
                   onChange={(e) => setForm({ ...form, startDate: e.target.value })}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-4 py-3 border border-slate-200 rounded-xl outline-none focus:ring-1 focus:ring-[#ec5b13] focus:border-[#ec5b13]"
                   required
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">종료일</label>
+                <label className="block text-sm font-medium text-slate-700 mb-1">종료일</label>
                 <input
                   type="date"
                   value={form.endDate}
                   onChange={(e) => setForm({ ...form, endDate: e.target.value })}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-4 py-3 border border-slate-200 rounded-xl outline-none focus:ring-1 focus:ring-[#ec5b13] focus:border-[#ec5b13]"
                   required
                 />
               </div>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">일수</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1">일수</label>
               <input
                 type="number"
                 step="0.5"
                 min="0.5"
                 value={form.days}
                 onChange={(e) => setForm({ ...form, days: Number(e.target.value) })}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-4 py-3 border border-slate-200 rounded-xl outline-none focus:ring-1 focus:ring-[#ec5b13] focus:border-[#ec5b13]"
                 required
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">사유</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1">사유</label>
               <textarea
                 value={form.reason}
                 onChange={(e) => setForm({ ...form, reason: e.target.value })}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-4 py-3 border border-slate-200 rounded-xl outline-none focus:ring-1 focus:ring-[#ec5b13] focus:border-[#ec5b13]"
                 rows={3}
                 placeholder="사유를 입력하세요 (선택)"
               />
             </div>
             <button
               type="submit"
-              className="w-full py-3 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors"
+              className="w-full py-3 bg-[#ec5b13] text-white rounded-xl font-bold hover:bg-[#d4510f] transition-colors"
             >
               신청하기
             </button>

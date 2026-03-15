@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { FileText, Plus, AlertTriangle } from "lucide-react";
 
 interface Contract {
   id: number;
@@ -59,27 +58,26 @@ export default function ContractsPage() {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold">계약 관리</h1>
+        <h1 className="text-xl font-bold text-slate-800">Contracts</h1>
         <button
           onClick={() => setShowForm(!showForm)}
-          className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700"
+          className="flex items-center gap-2 px-4 py-2 bg-[#ec5b13] text-white rounded-xl text-sm font-bold hover:bg-[#d4510f] transition-colors"
         >
-          <Plus size={16} /> 계약 추가
+          <span className="material-symbols-outlined text-sm">add</span> 계약 추가
         </button>
       </div>
 
-      {/* 새 계약 폼 */}
       {showForm && (
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6 max-w-2xl">
-          <h2 className="text-lg font-semibold mb-4">새 계약 등록</h2>
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 mb-6 max-w-2xl">
+          <h2 className="font-bold text-sm mb-4">새 계약 등록</h2>
           <form onSubmit={handleCreate} className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">직원</label>
+                <label className="block text-sm font-medium text-slate-700 mb-1">직원</label>
                 <select
                   value={form.userId}
                   onChange={(e) => setForm({ ...form, userId: Number(e.target.value) })}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none"
+                  className="w-full px-4 py-3 border border-slate-200 rounded-xl outline-none focus:ring-1 focus:ring-[#ec5b13]"
                   required
                 >
                   <option value={0}>선택</option>
@@ -89,129 +87,136 @@ export default function ContractsPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">계약 제목</label>
+                <label className="block text-sm font-medium text-slate-700 mb-1">계약 제목</label>
                 <input
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none"
+                  className="w-full px-4 py-3 border border-slate-200 rounded-xl outline-none focus:ring-1 focus:ring-[#ec5b13]"
                   required
                 />
               </div>
             </div>
             <div className="grid grid-cols-3 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">연봉</label>
+                <label className="block text-sm font-medium text-slate-700 mb-1">연봉</label>
                 <input
                   type="number"
                   value={form.annualSalary}
                   onChange={(e) => setForm({ ...form, annualSalary: Number(e.target.value) })}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none"
+                  className="w-full px-4 py-3 border border-slate-200 rounded-xl outline-none focus:ring-1 focus:ring-[#ec5b13]"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">시작일</label>
+                <label className="block text-sm font-medium text-slate-700 mb-1">시작일</label>
                 <input
                   type="date"
                   value={form.startDate}
                   onChange={(e) => setForm({ ...form, startDate: e.target.value })}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none"
+                  className="w-full px-4 py-3 border border-slate-200 rounded-xl outline-none focus:ring-1 focus:ring-[#ec5b13]"
                   required
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">종료일</label>
+                <label className="block text-sm font-medium text-slate-700 mb-1">종료일</label>
                 <input
                   type="date"
                   value={form.endDate}
                   onChange={(e) => setForm({ ...form, endDate: e.target.value })}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none"
+                  className="w-full px-4 py-3 border border-slate-200 rounded-xl outline-none focus:ring-1 focus:ring-[#ec5b13]"
                   required
                 />
               </div>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">메모</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1">메모</label>
               <textarea
                 value={form.memo}
                 onChange={(e) => setForm({ ...form, memo: e.target.value })}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none"
+                className="w-full px-4 py-3 border border-slate-200 rounded-xl outline-none focus:ring-1 focus:ring-[#ec5b13]"
                 rows={3}
               />
             </div>
-            <button type="submit" className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+            <button type="submit" className="px-6 py-3 bg-[#ec5b13] text-white rounded-xl font-bold hover:bg-[#d4510f] transition-colors">
               등록
             </button>
           </form>
         </div>
       )}
 
-      {/* 계약 목록 */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-        <table className="w-full text-sm">
-          <thead className="bg-gray-50">
-            <tr>
-              <th className="text-left py-3 px-4">직원</th>
-              <th className="text-left py-3 px-4">계약명</th>
-              <th className="text-right py-3 px-4">연봉</th>
-              <th className="text-left py-3 px-4">기간</th>
-              <th className="text-center py-3 px-4">D-Day</th>
-              <th className="text-left py-3 px-4">메모</th>
-            </tr>
-          </thead>
-          <tbody>
-            {contracts.map((c) => (
-              <tr key={c.id} className={`border-t border-gray-100 ${c.isExpiringSoon ? "bg-red-50" : ""}`}>
-                <td className="py-3 px-4">
-                  <p className="font-medium">{c.user.name}</p>
-                  <p className="text-xs text-gray-500">{c.user.department}</p>
-                </td>
-                <td className="py-3 px-4">{c.title}</td>
-                <td className="py-3 px-4 text-right font-mono">
-                  {c.annualSalary > 0 ? `${(c.annualSalary / 10000).toLocaleString()}만원` : "-"}
-                </td>
-                <td className="py-3 px-4 text-gray-500">
-                  {new Date(c.startDate).toLocaleDateString("ko-KR")} ~{" "}
-                  {new Date(c.endDate).toLocaleDateString("ko-KR")}
-                </td>
-                <td className="py-3 px-4 text-center">
-                  {c.daysLeft <= 0 ? (
-                    <span className="text-red-600 font-bold">만료</span>
-                  ) : c.isExpiringSoon ? (
-                    <span className="flex items-center justify-center gap-1 text-red-600 font-bold">
-                      <AlertTriangle size={14} /> D-{c.daysLeft}
-                    </span>
-                  ) : (
-                    <span className="text-gray-500">D-{c.daysLeft}</span>
-                  )}
-                </td>
-                <td className="py-3 px-4">
-                  {editMemo?.id === c.id ? (
-                    <div className="flex gap-1">
-                      <input
-                        value={editMemo.memo}
-                        onChange={(e) => setEditMemo({ ...editMemo, memo: e.target.value })}
-                        className="px-2 py-1 border rounded text-xs flex-1"
-                      />
-                      <button
-                        onClick={() => setEditMemo(null)}
-                        className="text-xs px-2 py-1 bg-blue-600 text-white rounded"
-                      >
-                        저장
-                      </button>
-                    </div>
-                  ) : (
-                    <button
-                      onClick={() => setEditMemo({ id: c.id, memo: c.memo })}
-                      className="text-xs text-gray-500 hover:text-blue-600"
-                    >
-                      {c.memo || "메모 추가"}
-                    </button>
-                  )}
-                </td>
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm text-left">
+            <thead className="bg-slate-50 text-slate-500 text-[10px] uppercase font-bold tracking-widest">
+              <tr>
+                <th className="py-3 px-6">직원</th>
+                <th className="py-3 px-6">계약명</th>
+                <th className="py-3 px-6 text-right">연봉</th>
+                <th className="py-3 px-6">기간</th>
+                <th className="py-3 px-6 text-center">D-Day</th>
+                <th className="py-3 px-6">메모</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {contracts.map((c) => (
+                <tr key={c.id} className={`hover:bg-slate-50 transition-colors ${c.isExpiringSoon ? "bg-red-50/50" : ""}`}>
+                  <td className="py-3 px-6">
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-xs font-bold text-slate-600">
+                        {c.user.name.charAt(0)}
+                      </div>
+                      <div>
+                        <p className="font-semibold text-xs">{c.user.name}</p>
+                        <p className="text-[10px] text-slate-400">{c.user.department}</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td className="py-3 px-6">{c.title}</td>
+                  <td className="py-3 px-6 text-right font-mono">
+                    {c.annualSalary > 0 ? `${(c.annualSalary / 10000).toLocaleString()}만원` : "-"}
+                  </td>
+                  <td className="py-3 px-6 text-slate-500 text-xs">
+                    {new Date(c.startDate).toLocaleDateString("ko-KR")} ~ {new Date(c.endDate).toLocaleDateString("ko-KR")}
+                  </td>
+                  <td className="py-3 px-6 text-center">
+                    {c.daysLeft <= 0 ? (
+                      <span className="text-red-600 font-bold text-xs">만료</span>
+                    ) : c.isExpiringSoon ? (
+                      <span className="flex items-center justify-center gap-1 text-red-600 font-bold text-xs">
+                        <span className="material-symbols-outlined text-sm">warning</span> D-{c.daysLeft}
+                      </span>
+                    ) : (
+                      <span className="text-slate-500 text-xs">D-{c.daysLeft}</span>
+                    )}
+                  </td>
+                  <td className="py-3 px-6">
+                    {editMemo?.id === c.id ? (
+                      <div className="flex gap-1">
+                        <input
+                          value={editMemo.memo}
+                          onChange={(e) => setEditMemo({ ...editMemo, memo: e.target.value })}
+                          className="px-2 py-1 border border-slate-200 rounded-lg text-xs flex-1"
+                        />
+                        <button
+                          onClick={() => setEditMemo(null)}
+                          className="text-xs px-2 py-1 bg-[#ec5b13] text-white rounded-lg"
+                        >
+                          저장
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        onClick={() => setEditMemo({ id: c.id, memo: c.memo })}
+                        className="text-xs text-slate-400 hover:text-[#ec5b13] transition-colors"
+                      >
+                        {c.memo || "메모 추가"}
+                      </button>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );

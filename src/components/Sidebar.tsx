@@ -2,23 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  LayoutDashboard,
-  Banknote,
-  CalendarDays,
-  FileText,
-  Users,
-  BarChart3,
-  LogOut,
-} from "lucide-react";
 
 const menu = [
-  { href: "/dashboard", label: "대시보드", icon: LayoutDashboard },
-  { href: "/salary", label: "급여 관리", icon: Banknote },
-  { href: "/leave", label: "연차 관리", icon: CalendarDays },
-  { href: "/contracts", label: "계약 관리", icon: FileText },
-  { href: "/employees", label: "직원 관리", icon: Users },
-  { href: "/insights", label: "Admin Insights", icon: BarChart3 },
+  { href: "/dashboard", label: "Dashboard", icon: "dashboard" },
+  { href: "/leave", label: "Leave Requests", icon: "description" },
+  { href: "/salary", label: "Payroll", icon: "payments" },
+  { href: "/employees", label: "Employees", icon: "group" },
+  { href: "/contracts", label: "Contracts", icon: "assignment" },
+  { href: "/insights", label: "Admin Insights", icon: "insights" },
 ];
 
 export default function Sidebar() {
@@ -30,38 +21,58 @@ export default function Sidebar() {
   };
 
   return (
-    <aside className="w-64 bg-white border-r border-gray-200 min-h-screen flex flex-col">
-      <div className="p-6 border-b border-gray-200">
-        <h1 className="text-2xl font-bold text-blue-600">Bridge365</h1>
-        <p className="text-xs text-gray-500 mt-1">HR 관리 시스템</p>
+    <aside className="w-64 bg-slate-900 flex flex-col shrink-0 border-r border-slate-800 min-h-screen">
+      <div className="p-6 flex items-center gap-3">
+        <div className="w-10 h-10 bg-[#ec5b13] rounded-xl flex items-center justify-center text-white">
+          <span className="material-symbols-outlined text-2xl">link</span>
+        </div>
+        <div>
+          <h1 className="text-white text-lg font-bold leading-none">Bridge365</h1>
+          <p className="text-slate-400 text-xs mt-1">HR Admin Panel</p>
+        </div>
       </div>
-      <nav className="flex-1 p-4 space-y-1">
+
+      <nav className="flex-1 px-4 py-4 space-y-1">
         {menu.map((item) => {
           const active = pathname.startsWith(item.href);
           return (
             <Link
               key={item.href}
               href={item.href}
-              className={`flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                 active
-                  ? "bg-blue-50 text-blue-700"
-                  : "text-gray-600 hover:bg-gray-100"
+                  ? "bg-[#ec5b13] text-white"
+                  : "text-slate-400 hover:text-white hover:bg-slate-800"
               }`}
             >
-              <item.icon size={20} />
+              <span className="material-symbols-outlined text-xl">{item.icon}</span>
               {item.label}
             </Link>
           );
         })}
-      </nav>
-      <div className="p-4 border-t border-gray-200">
+
+        <div className="pt-4 pb-2 px-3">
+          <p className="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Settings</p>
+        </div>
         <button
           onClick={handleLogout}
-          className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 w-full"
+          className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-colors w-full"
         >
-          <LogOut size={20} />
-          로그아웃
+          <span className="material-symbols-outlined text-xl">logout</span>
+          Logout
         </button>
+      </nav>
+
+      <div className="p-4 bg-slate-800/50 m-4 rounded-xl space-y-3">
+        <p className="text-slate-400 text-[10px] font-bold uppercase tracking-wider">Quick Insights</p>
+        <div className="flex justify-between items-center">
+          <span className="text-slate-300 text-xs">On Leave Today</span>
+          <span className="bg-[#ec5b13]/20 text-[#ec5b13] text-xs font-bold px-2 py-0.5 rounded-full">--</span>
+        </div>
+        <div className="flex justify-between items-center">
+          <span className="text-slate-300 text-xs">Pending Requests</span>
+          <span className="bg-yellow-500/20 text-yellow-500 text-xs font-bold px-2 py-0.5 rounded-full">--</span>
+        </div>
       </div>
     </aside>
   );
